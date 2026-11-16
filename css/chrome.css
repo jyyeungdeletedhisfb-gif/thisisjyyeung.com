@@ -2,6 +2,23 @@
    Linked from home, work, dysphoria, contact, privacy.
    Respects <base href="../"> on era/sub pages. */
 
+/* Druk Text Wide Bold — EHW brand only (Jy 2026-11-02). Also needed site-wide
+   so Enter-EHW scramble never falls through to Geist before ehw.css loads. */
+@font-face {
+  font-family: "Druk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/Druk-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Druk";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("../assets/fonts/Druk-Bold.woff2") format("woff2");
+}
+
 /* Geist Black 900 — shared brand mark (About hero + title bars) */
 @font-face {
   font-family: "Geist";
@@ -197,6 +214,37 @@
     line-height: 1;
     padding: 0;
     margin: 0;
+  }
+}
+
+/* EHW topbar brand: Druk Bold ALL CAPS, tracking -0.04em (Jy 2026-11-02).
+   chrome.css loads after ehw.css — keep this so Druk wins over Clarendon rule. */
+body.ehw-page .topbar .brand.site-name,
+body.ehw-page .topbar a.site-name.brand {
+  font-family: "Druk", "Geist", Helvetica, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  /* 12.6px → ~87px wide, matches About Geist brand @17px (Jy 2026-11-02) */
+  font-size: 12.6px;
+  line-height: 1;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  height: 14px;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  vertical-align: middle;
+  transform: none;
+  color: #356365;
+}
+@media (max-width: 800px) {
+  body.ehw-page .topbar .brand.site-name,
+  body.ehw-page .topbar a.site-name.brand {
+    /* Phone: 14px Druk breathes (~96px). Taste > About 87px pixel match (Jy 2026-11-02). */
+    font-size: 14px;
+    transform: none;
   }
 }
 .nav-toggle {
@@ -493,6 +541,15 @@ html.nav-open {
   text-transform: none !important;
 }
 
+/* Enter EHW scramble: force Druk Bold — never Geist/Clarendon flash. */
+.site-name.is-shuffling-from-druk {
+  font-family: "Druk", "Geist", Helvetica, "Helvetica Neue", Arial, sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.04em !important;
+  text-transform: uppercase !important;
+  transform: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nav-burger span,
   .nav-scrim,
@@ -561,7 +618,8 @@ html.nav-open {
   color: #c8c8c8;
   text-decoration: none;
   border-radius: 50%;
-  border: 1px solid transparent;
+  /* Always-on circle border (Jy 2026-11-01); era/About may retint. */
+  border: 1px solid #555;
   background: transparent;
   padding: 0;
   cursor: pointer;
@@ -756,6 +814,11 @@ body.home-dummy .home-dummy__links a:focus-visible {
   line-height: 1.55;
   color: #999;
 }
+
+/* Privacy: clearer break between lede and WHO RUNS THIS (Jy phone mark) */
+.page-shell.page-privacy .page-lede {
+  margin-bottom: 52px;
+}
 .page-shell .contact-disclaimer {
   margin: 0;
   padding: 18px 20px;
@@ -869,6 +932,17 @@ a.work-tile:focus-visible {
   border-color: rgba(255, 255, 255, 0.55);
   opacity: 0.92;
 }
+/* Coming soon: milky white 35% veil + slight desaturation, not black-and-white (Jy pick 2026-11-09). */
+.work-tile.is-soon .work-tile__frame img {
+  filter: saturate(0.75);
+}
+.work-tile.is-soon .work-tile__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
 .work-tile__meta {
   display: flex;
   flex-wrap: wrap;
@@ -909,6 +983,7 @@ a.work-tile:focus-visible {
 .work-grid > li:nth-child(2) .work-tile { transition-delay: 0.07s; }
 .work-grid > li:nth-child(3) .work-tile { transition-delay: 0.14s; }
 .work-grid > li:nth-child(4) .work-tile { transition-delay: 0.21s; }
+.work-grid > li:nth-child(5) .work-tile { transition-delay: 0.28s; }
 .work-grid .work-tile.is-in,
 .work-tile.float-up.is-in {
   opacity: 1;
@@ -941,4 +1016,16 @@ a.work-tile:focus-visible {
 @media (min-width: 801px) {
   body.home-dummy .home-dummy__links a { font-size: var(--fs-heading); }
   .work-tile__title { font-size: var(--fs-heading); }
+}
+
+/* r6 (Jy 2026-11-12 11:39): small-phone logo shrink, site-wide. ≤366px only: the 17px header mark
+   (Geist on About / Work / Privacy, Clarendon on Dysphoria) scales by the same factor as the EHW
+   Druk mark (ehw.css), so the painted logo matches across pages at every width. 367px+: unchanged.
+   17/12.6 × (7.2606vw − 14.016px) = 9.7960vw − 18.911px. EHW's own !important rule wins there. */
+@media (max-width: 366px) {
+  .site-topbar .site-name,
+  .topbar .brand.site-name,
+  .topbar a.site-name.brand {
+    font-size: min(17px, calc(9.7960vw - 18.911px)) !important;
+  }
 }
